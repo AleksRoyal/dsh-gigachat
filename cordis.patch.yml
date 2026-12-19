@@ -1,0 +1,21 @@
+# dsh-gigachat bundle patch: mounts the GigaChat provider plugin.
+#
+# Two provider routes are registered:
+#   cloudru  — Cloud.ru Foundation Models (API key in CLOUDRU_API_KEY)
+#   gigachat — Sber GigaChat API (Authorization key in GIGACHAT_AUTH_KEY)
+# Keys are credential references, never values: store them in
+# $DSH_HOME/.credentials.yaml under `refs:` or export them before starting DSH.
+# Every field is optional; see README.md → Configuration for the full list.
+- insert:
+    - id: llm-gigachat
+      name: dsh-gigachat
+      config:
+        cloudru:
+          enabled: true
+          # baseURL: https://foundation-models.api.cloud.ru/v1
+          # apiKeyEnv: CLOUDRU_API_KEY
+        gigachat:
+          enabled: true
+          # scope: GIGACHAT_API_PERS   # or GIGACHAT_API_B2B / GIGACHAT_API_CORP
+          # authKeyEnv: GIGACHAT_AUTH_KEY
+          # caFile: /path/to/russian_trusted_root_ca.pem
