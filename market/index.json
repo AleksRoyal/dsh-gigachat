@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "title": { "en": "dsh-gigachat", "ru": "dsh-gigachat", "zh": "dsh-gigachat" },
+  "description": {
+    "en": "GigaChat models for DeepSeek Harness: Cloud.ru Foundation Models and Sber GigaChat API.",
+    "ru": "Модели GigaChat для DeepSeek Harness: Cloud.ru Foundation Models и GigaChat API Сбера.",
+    "zh": "适用于 DeepSeek Harness 的 GigaChat 模型：Cloud.ru Foundation Models 与 Sber GigaChat API。"
+  },
+  "metadata": {
+    "categories": { "llm": { "title": { "en": "Model providers", "ru": "Провайдеры моделей", "zh": "模型提供方" } } }
+  },
+  "plugins": [
+    {
+      "name": "dsh-gigachat",
+      "title": { "en": "GigaChat (Cloud.ru, Sber)", "ru": "GigaChat (Cloud.ru, Сбер)", "zh": "GigaChat（Cloud.ru、Sber）" },
+      "description": {
+        "en": "Native LLM adapter for GigaChat through Cloud.ru Foundation Models (API key) or the Sber GigaChat API (OAuth). Streaming, tools, model discovery; keys are entered on the plugin page.",
+        "ru": "Нативный LLM-адаптер GigaChat через Cloud.ru Foundation Models (API-ключ) или GigaChat API Сбера (OAuth). Поток, инструменты, список моделей; ключи вводятся на странице плагина.",
+        "zh": "通过 Cloud.ru Foundation Models（API 密钥）或 Sber GigaChat API（OAuth）接入 GigaChat 的原生 LLM 适配器。支持流式输出、工具调用和模型发现；在插件页面填写密钥。"
+      },
+      "author": "Alexandr Polyakov",
+      "homepage": "https://github.com/AleksRoyal/dsh-gigachat#readme",
+      "repository": { "url": "https://github.com/AleksRoyal/dsh-gigachat" },
+      "metadata": {
+        "category": "llm",
+        "keywords": ["gigachat", "sber", "cloud.ru", "llm", "provider", "russian"]
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1797711398,
+          "source": { "type": "npm" },
+          "engines": { "dsh": ">=0.2.0-0 <0.4.0-0" }
+        }
+      ]
+    }
+  ]
+}

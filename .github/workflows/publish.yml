@@ -1,9 +1,10 @@
+# Publishes to npm when a GitHub release is published.
+# Needs the repository secret NPM_TOKEN (an npm "Automation" or granular token).
 name: Publish to npm
 
 on:
   release:
     types: [published]
-  workflow_dispatch:
 
 permissions:
   contents: read

@@ -24,13 +24,13 @@
   ],
   "license": "MIT",
   "author": "Alexandr Polyakov",
-  "homepage": "https://github.com/OWNER/dsh-gigachat#readme",
+  "homepage": "https://github.com/AleksRoyal/dsh-gigachat#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/dsh-gigachat.git"
+    "url": "git+https://github.com/AleksRoyal/dsh-gigachat.git"
   },
   "bugs": {
-    "url": "https://github.com/OWNER/dsh-gigachat/issues"
+    "url": "https://github.com/AleksRoyal/dsh-gigachat/issues"
   },
   "type": "module",
   "main": "./lib/index.js",
