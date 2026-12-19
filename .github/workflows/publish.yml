@@ -1,11 +1,13 @@
-# Publishes to npm when a GitHub release is published.
-# Needs the repository secret NPM_TOKEN (an npm "Automation" or granular token).
+# Publishes to npm when a GitHub release is published, or by hand (Run workflow).
+# Uses npm trusted publishing (OIDC): no token. Configure it once on npmjs.com:
+# package dsh-gigachat → Settings → Trusted Publisher → GitHub Actions,
+# owner AleksRoyal, repository dsh-gigachat, workflow publish.yml.
 name: Publish to npm
 
 on:
   release:
     types: [published]
-  workflow_dispatch:    
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,7 +23,6 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           cache: npm
+      - run: npm install -g npm@latest
       - run: npm ci
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public
