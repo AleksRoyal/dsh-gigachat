@@ -34,7 +34,7 @@ model: GigaChat-2-Max     # or GigaChat/GigaChat-4-708B-A41 on Cloud.ru
 
 ## Requirements
 
-- DeepSeek Harness with the `@deepseek-ai/dsh-base` bundle. Tested with **DSH 0.3.0-rc.4**; the declared peer range is `>=0.2.0-0 <0.4.0-0`.
+- DeepSeek Harness with the `@deepseek-ai/dsh-base` bundle. Tested with **DSH 0.4.0-rc.1** and **0.3.0-rc.4**; the declared peer range is `>=0.2.0-0 <0.5.0-0`.
 - Node.js `^22.19.0 || >=24.9.0` (what DSH itself requires).
 - A Cloud.ru Foundation Models API key, a GigaChat API Authorization key, or both.
 
@@ -42,7 +42,7 @@ model: GigaChat-2-Max     # or GigaChat/GigaChat-4-708B-A41 on Cloud.ru
 
 1. **Get a key.** Cloud.ru: console → **Foundation Models** → **API keys** → **Personal keys** → **Create key**. GigaChat API: [developers.sber.ru](https://developers.sber.ru/studio/) → your GigaChat API project → **Get new key** → copy the **Authorization key**.
 2. **Install the plugin.** In the DSH app open **Plugins** → **Add plugin**, type `dsh-gigachat`, press **Install**. From a terminal: `dsh plugin add dsh-gigachat`, or a downloaded file: `dsh plugin add ./dsh-gigachat-0.2.0.tgz` (add `--profile <name>` for a non-default profile).
-3. **Paste the key.** **Plugins** → **dsh-gigachat**: the page has a field for each key. Press **Save key**; the status turns green. No restart needed.
+3. **Paste the key.** **Plugins** → **dsh-gigachat** (the **Settings** tab in DSH 0.4): the page has a field for each key. Press **Save key**; the status turns green. No restart needed.
 4. **Pick a model.** In the chat box open **Select model** → **Cloud.ru Foundation Models** → **GigaChat 4 Ultra (708B-A41)** (or **GigaChat API** → GigaChat 2 Max).
 5. **Check it.** Ask *"List the files in this folder"*. The agent should run a tool and answer.
 
@@ -63,6 +63,8 @@ refs:
 ```
 
 or set the same names as environment variables before starting DSH. A value in the file wins over the environment.
+
+On Linux and macOS the file must be readable only by its owner: if you create it by hand, run `chmod 600 ~/.dsh/.credentials.yaml`, or DSH 0.4 refuses to start. Keys saved on the plugin page get the right mode automatically.
 
 For the GigaChat API, the Authorization key may also be given as `client_id:client_secret` or with a `Basic ` prefix. A Client ID alone is rejected with a clear message. Business and corporate projects need `scope` (see below).
 
@@ -135,6 +137,7 @@ Never disable TLS verification.
 
 | Plugin | DeepSeek Harness |
 |---|---|
+| `0.3.0` | tested on `0.4.0-rc.1` and `0.3.0-rc.4`; peer range `>=0.2.0-0 <0.5.0-0` |
 | `0.2.0` | tested on `0.3.0-rc.4`; peer range `>=0.2.0-0 <0.4.0-0` |
 
 DSH is in developer preview: a release candidate can change the LLM seam. If a new DSH version reports the plugin as incompatible or a request fails after an update, open an issue with the DSH version.
